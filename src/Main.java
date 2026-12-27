@@ -96,7 +96,7 @@ public class Main{
 			while(true){
 				System.out.printf("valor: ");
 				String valor = sc.nextLine();
-				valor.replace(",",".");
+				valor = valor.replace(",",".");
 				
 				try{
 					BigDecimal val = new BigDecimal(valor);
@@ -152,7 +152,8 @@ public class Main{
 		}
 		
 		private static void consultaSaldo(Servico servico){
-				servico.calcularSaldo();
+				BigDecimal saldo = servico.calcularSaldo();
+				System.out.printf("%.2f%n",saldo);
 		}
 		
 		private static void listaMovimentacoes(Servico servico){
@@ -163,7 +164,7 @@ public class Main{
 				
 				for(Movimentacao m : servico.getMovimentacoes()){
 						if(m.operacao == Operacao.ENTRADA){encontrouReceita = true;}
-						if(m.operacao == Operacao.SAIDA){encontrouDespesa = true;}
+						else if(m.operacao == Operacao.SAIDA){encontrouDespesa = true;}
 					
 				}
 				
@@ -172,7 +173,10 @@ public class Main{
 					System.out.println();
 					System.out.println("=== ENTRADAS ===");
 					for(Movimentacao m : servico.getMovimentacoes()){
-						System.out.printf("descrição: %s  |  valor: %.2f%n",m.getDescricao(), m.getValor());
+						if(m.operacao == Operacao.ENTRADA){
+								System.out.printf("descrição: %s  |  valor: %.2f%n",m.getDescricao(), m.getValor());
+						}
+						
 					}
 				}
 				
@@ -181,7 +185,10 @@ public class Main{
 					System.out.println();
 					System.out.println("=== SAÍDAS ===");
 					for(Movimentacao m : servico.getMovimentacoes()){
-						System.out.printf("descrição: %s  |  valor: %.2f%n",m.getDescricao(), m.getValor());
+						if(m.operacao == Operacao.SAIDA){
+							System.out.printf("descrição: %s  |  valor: %.2f%n",m.getDescricao(), m.getValor());	
+						}
+						
 					}
 				}
 				
@@ -192,15 +199,8 @@ public class Main{
 		
 		private static void resumoFinanceiro(Servico servico){
 			
-				BigDecimal entradas = BigDecimal.ZERO;
-				BigDecimal saidas = BigDecimal.ZERO;
-				
-				for(Movimentacao m : servico.getMovimentacoes()){
-					if(m.operacao == Operacao.ENTRADA){entradas = entradas.add(m.getValor());}
-					else if(m.operacao == Operacao.SAIDA){saidas = saidas.add(m.getValor());}
-					
-				}
-				
+				BigDecimal entradas = servico.calculoEntradas();
+				BigDecimal saidas = servico.calculoSaidas();
 				System.out.println();
 				System.out.printf("Entradas: %.2f%n", entradas);
 				System.out.printf("Saídas: %.2f%n", saidas);

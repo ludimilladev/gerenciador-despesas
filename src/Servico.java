@@ -38,27 +38,39 @@ public class Servico{
 				adicionaMovimentacoes(saida);
 		}
 		
-		public void calcularSaldo(){
+		public BigDecimal calculoEntradas(){
+				BigDecimal entradas = BigDecimal.ZERO;
+				for(Movimentacao m : movimentacoes){
+				
+					if(m.operacao == Operacao.ENTRADA){
+							entradas = entradas.add(m.getValor());
+					}
 			
+				}
+				return entradas;
+		}
+		
+		public BigDecimal calculoSaidas(){
+				BigDecimal saidas = BigDecimal.ZERO;
+				for(Movimentacao m : movimentacoes){
+				
+					if(m.operacao == Operacao.SAIDA){
+							saidas = saidas.add(m.getValor());
+					}
 			
-			BigDecimal entradas = BigDecimal.ZERO;
-			BigDecimal saidas = BigDecimal.ZERO;
+				}
+				return saidas;
+		}
+		
+		
+		public BigDecimal calcularSaldo(){
+			
+			BigDecimal entradas = calculoEntradas();
+			BigDecimal saidas = calculoSaidas();
 			BigDecimal saldo;
-			
-			for(Movimentacao m : movimentacoes){
-				
-				if(m.operacao == Operacao.ENTRADA){
-						entradas = entradas.add(m.getValor());
-				}
-				
-				else if(m.operacao == Operacao.SAIDA){
-						saidas = saidas.add(m.getValor());
-				}
-					
-			}
-			
+
 			saldo = entradas.subtract(saidas);
-			System.out.printf("SALDO: %.2f",saldo);
+			return saldo;
 			
 			
 		}
