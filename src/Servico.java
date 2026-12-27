@@ -19,25 +19,40 @@ public class Servico{
 			
 		}
 		
-		public void setMovimentacoes(Movimentacao movimentacao){
+		private void adicionaMovimentacoes(Movimentacao movimentacao){
 				movimentacoes.add(movimentacao);
 		}
 		
-		public void calculaSaldo(ArrayList<Movimentacao> movimentacoes){
+		public void registrarEntrada(String descricao, BigDecimal valor){
+				validarDescricaoMovimentacao(descricao);
+				validaValorMovimentacao(valor);
+				String val = String.valueOf(valor);
+				Movimentacao entrada = new Movimentacao(descricao, new BigDecimal(val), Operacao.ENTRADA);
+				adicionaMovimentacoes(entrada);
+		}
+		public void registrarSaida(String descricao, BigDecimal valor){
+				validarDescricaoMovimentacao(descricao);
+				validaValorMovimentacao(valor);
+				String val = String.valueOf(valor);
+				Movimentacao saida = new Movimentacao(descricao, new BigDecimal(val), Operacao.SAIDA);
+				adicionaMovimentacoes(saida);
+		}
+		
+		public void calcularSaldo(){
 			
 			
 			BigDecimal entradas = BigDecimal.ZERO;
 			BigDecimal saidas = BigDecimal.ZERO;
 			BigDecimal saldo;
 			
-			for(Movimentacao op : movimentacoes){
+			for(Movimentacao m : movimentacoes){
 				
-				if(op.operacao == Operacao.ENTRADA){
-						entradas = entradas.add(op.getValor());
+				if(m.operacao == Operacao.ENTRADA){
+						entradas = entradas.add(m.getValor());
 				}
 				
-				else if(op.operacao == Operacao.SAIDA){
-						saidas = saidas.add(op.getValor());
+				else if(m.operacao == Operacao.SAIDA){
+						saidas = saidas.add(m.getValor());
 				}
 					
 			}
@@ -48,14 +63,21 @@ public class Servico{
 			
 		}
 		
-		public boolean validarDescricaoMovimentacao(String descricao){
+		public static void validarDescricaoMovimentacao(String descricao){
 			
-						if(!descricao.isBlank()){
+						if(descricao.isBlank()){
 								
-								return true;
+								throw new IllegalArgumentException("A descrição não pode ser vazia");
 						}
-						else{System.out.println("A descrição não pode ser vazia"); return false;}
+						
 			
+		}
+		
+		public static void validaValorMovimentacao(BigDecimal valor){
+				
+				if(valor.compareTo(BigDecimal.ZERO) <= 0){
+						throw new IllegalArgumentException("O valor deve ser maior que zero");
+					}
 		}
 	
 }

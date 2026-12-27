@@ -66,10 +66,10 @@ public class Main{
 				
 				case 1 -> {System.out.printf(" - Registrar receita%n");
 							registraReceita(sc, servico);
-							//imprimeReceitas(receitas);
+						
 						}
 				case 2 -> {System.out.printf(" - Registrar despesa%n");
-							registraDespesas(sc,servico);
+							registraDespesa(sc, servico);
 						}
 				case 3 -> {System.out.printf(" - Listar movimentações%n");
 						
@@ -78,7 +78,7 @@ public class Main{
 						}
 				
 				case 4 -> {System.out.printf(" - Consultar saldo%n");
-							servico.calculaSaldo(servico.getMovimentacoes());
+							consultaSaldo(servico);
 						}
 				case 5 -> {System.out.printf(" - Resumo financeiro%n");
 							resumoFinanceiro(servico);
@@ -91,7 +91,7 @@ public class Main{
 			}
 			
 			
-		private static BigDecimal validaValorMovimentacao(Scanner sc){
+		private static BigDecimal validaValor(Scanner sc, Servico servico){
 		
 			while(true){
 				System.out.printf("valor: ");
@@ -100,30 +100,34 @@ public class Main{
 				
 				try{
 					BigDecimal val = new BigDecimal(valor);
-					if(val.compareTo(BigDecimal.ZERO) <= 0){
+					servico.validaValorMovimentacao(val);
+				
+					return val;
 						
-						System.out.println("O valor precisa ser maior que zero");
-					}
-					else{
-						return val;
-						}
 					
 				}
 				catch(NumberFormatException e){
 						System.out.println("digite um valor válido");
 				}
+				catch(IllegalArgumentException e){System.out.println(e.getMessage());}
 				
 			}
 				
 		}
 		
-		private static String validaDescriacao(Scanner sc, Servico servico){
+		private static String validaDescricao(Scanner sc, Servico servico){
 				
 					while(true){
 						System.out.printf("descrição: ");
 						String descricao = sc.nextLine();
 						
-						if(servico.validarDescricaoMovimentacao(descricao) == true){return descricao;}
+						try{
+							servico.validarDescricaoMovimentacao(descricao);
+							return descricao;
+							}
+						catch(IllegalArgumentException e){
+							System.out.println(e.getMessage());
+						}
 						
 						
 					}
@@ -132,23 +136,23 @@ public class Main{
 	
 		private static void registraReceita(Scanner sc, Servico servico){
 			
-			String descricao = validaDescriacao(sc,servico);
-			BigDecimal valor = validaValorMovimentacao(sc);
-			String sValor = String.valueOf(valor);
-			Movimentacao entrada = new Movimentacao(descricao, new BigDecimal(sValor), Operacao.ENTRADA);
-			servico.setMovimentacoes(entrada);
+			String descricao = validaDescricao(sc,servico);
+			BigDecimal valor = validaValor(sc, servico);
+			servico.registrarEntrada(descricao,valor);
+		
 			
 		}
 			
-		
-		private static void registraDespesas(Scanner sc,Servico servico){
-			System.out.printf("despesa: ");
-			String despesa = sc.nextLine();
-			BigDecimal valor = validaValorMovimentacao(sc);
-			String sValor = String.valueOf(valor);
-			Movimentacao saida = new Movimentacao(despesa, new BigDecimal(sValor), Operacao.SAIDA);
-			servico.setMovimentacoes(saida);
+		private static void registraDespesa(Scanner sc,Servico servico){
+			
+			String despesa = validaDescricao(sc, servico);
+			BigDecimal valor = validaValor(sc, servico);
+			servico.registrarSaida(despesa,valor);
 
+		}
+		
+		private static void consultaSaldo(Servico servico){
+				servico.calcularSaldo();
 		}
 		
 		private static void listaMovimentacoes(Servico servico){
