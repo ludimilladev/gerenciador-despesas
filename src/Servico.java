@@ -19,26 +19,24 @@ public class Servico{
 			
 		}
 		
-		private void adicionaMovimentacoes(Movimentacao movimentacao){
+		private void adicionarMovimentacoes(Movimentacao movimentacao){
 				movimentacoes.add(movimentacao);
 		}
 		
 		public void registrarEntrada(String descricao, BigDecimal valor){
 				validarDescricaoMovimentacao(descricao);
-				validaValorMovimentacao(valor);
-				String val = String.valueOf(valor);
-				Movimentacao entrada = new Movimentacao(descricao, new BigDecimal(val), Operacao.ENTRADA);
-				adicionaMovimentacoes(entrada);
+				validarValorMovimentacao(valor);
+				Movimentacao entrada = new Movimentacao(descricao, valor, Operacao.ENTRADA);
+				adicionarMovimentacoes(entrada);
 		}
 		public void registrarSaida(String descricao, BigDecimal valor){
 				validarDescricaoMovimentacao(descricao);
-				validaValorMovimentacao(valor);
-				String val = String.valueOf(valor);
-				Movimentacao saida = new Movimentacao(descricao, new BigDecimal(val), Operacao.SAIDA);
-				adicionaMovimentacoes(saida);
+				validarValorMovimentacao(valor);
+				Movimentacao saida = new Movimentacao(descricao,valor, Operacao.SAIDA);
+				adicionarMovimentacoes(saida);
 		}
 		
-		public BigDecimal calculoEntradas(){
+		public BigDecimal calcularEntradas(){
 				BigDecimal entradas = BigDecimal.ZERO;
 				for(Movimentacao m : movimentacoes){
 				
@@ -50,7 +48,7 @@ public class Servico{
 				return entradas;
 		}
 		
-		public BigDecimal calculoSaidas(){
+		public BigDecimal calcularSaidas(){
 				BigDecimal saidas = BigDecimal.ZERO;
 				for(Movimentacao m : movimentacoes){
 				
@@ -65,8 +63,8 @@ public class Servico{
 		
 		public BigDecimal calcularSaldo(){
 			
-			BigDecimal entradas = calculoEntradas();
-			BigDecimal saidas = calculoSaidas();
+			BigDecimal entradas = calcularEntradas();
+			BigDecimal saidas = calcularSaidas();
 			BigDecimal saldo;
 
 			saldo = entradas.subtract(saidas);
@@ -85,7 +83,7 @@ public class Servico{
 			
 		}
 		
-		public static void validaValorMovimentacao(BigDecimal valor){
+		public static void validarValorMovimentacao(BigDecimal valor){
 				
 				if(valor.compareTo(BigDecimal.ZERO) <= 0){
 						throw new IllegalArgumentException("O valor deve ser maior que zero");

@@ -9,12 +9,12 @@ public class Main{
 		
 		Scanner sc = new Scanner(System.in);
 		Servico servico = new Servico();
-		rodaPrograma(sc, servico);
+		rodarPrograma(sc, servico);
 		sc.close();
 		
 		}
 		
-		private static void rodaPrograma(Scanner sc, Servico servico){
+		private static void rodarPrograma(Scanner sc, Servico servico){
 			int opcao = -1;
 				do{
 					
@@ -23,7 +23,7 @@ public class Main{
 							System.out.print("Escolha uma opção: ");
 							opcao = sc.nextInt();
 							sc.nextLine();
-							imprimeOpcao(opcao, sc,servico);
+							imprimirOpcao(opcao, sc,servico);
 							System.out.printf("%n%n");
 						
 						}
@@ -59,29 +59,29 @@ public class Main{
 			
 		}
 		
-		private static void imprimeOpcao(int opcao, Scanner sc, Servico servico){
+		private static void imprimirOpcao(int opcao, Scanner sc, Servico servico){
 			
 			
 			switch(opcao){
 				
 				case 1 -> {System.out.printf(" - Registrar receita%n");
-							registraReceita(sc, servico);
+							registrarReceita(sc, servico);
 						
 						}
 				case 2 -> {System.out.printf(" - Registrar despesa%n");
-							registraDespesa(sc, servico);
+							registrarDespesa(sc, servico);
 						}
 				case 3 -> {System.out.printf(" - Listar movimentações%n");
 						
-							listaMovimentacoes(servico);
+							listarMovimentacoes(servico);
 					
 						}
 				
 				case 4 -> {System.out.printf(" - Consultar saldo%n");
-							consultaSaldo(servico);
+							consultarSaldo(servico);
 						}
 				case 5 -> {System.out.printf(" - Resumo financeiro%n");
-							resumoFinanceiro(servico);
+							resumirFinancas(servico);
 						}
 				case 0 -> System.out.printf(" - Sair%n");
 				default -> System.out.printf(" - Opção inválida%n");
@@ -91,7 +91,7 @@ public class Main{
 			}
 			
 			
-		private static BigDecimal validaValor(Scanner sc, Servico servico){
+		private static BigDecimal validarValor(Scanner sc, Servico servico){
 		
 			while(true){
 				System.out.printf("valor: ");
@@ -100,7 +100,7 @@ public class Main{
 				
 				try{
 					BigDecimal val = new BigDecimal(valor);
-					servico.validaValorMovimentacao(val);
+					servico.validarValorMovimentacao(val);
 				
 					return val;
 						
@@ -115,7 +115,7 @@ public class Main{
 				
 		}
 		
-		private static String validaDescricao(Scanner sc, Servico servico){
+		private static String validarDescricao(Scanner sc, Servico servico){
 				
 					while(true){
 						System.out.printf("descrição: ");
@@ -134,29 +134,29 @@ public class Main{
 		}
 							
 	
-		private static void registraReceita(Scanner sc, Servico servico){
+		private static void registrarReceita(Scanner sc, Servico servico){
 			
-			String descricao = validaDescricao(sc,servico);
-			BigDecimal valor = validaValor(sc, servico);
+			String descricao = validarDescricao(sc,servico);
+			BigDecimal valor = validarValor(sc, servico);
 			servico.registrarEntrada(descricao,valor);
 		
 			
 		}
 			
-		private static void registraDespesa(Scanner sc,Servico servico){
+		private static void registrarDespesa(Scanner sc,Servico servico){
 			
-			String despesa = validaDescricao(sc, servico);
-			BigDecimal valor = validaValor(sc, servico);
+			String despesa = validarDescricao(sc, servico);
+			BigDecimal valor = validarValor(sc, servico);
 			servico.registrarSaida(despesa,valor);
 
 		}
 		
-		private static void consultaSaldo(Servico servico){
+		private static void consultarSaldo(Servico servico){
 				BigDecimal saldo = servico.calcularSaldo();
-				System.out.printf("%.2f%n",saldo);
+				System.out.printf("SALDO: %.2f%n",saldo);
 		}
 		
-		private static void listaMovimentacoes(Servico servico){
+		private static void listarMovimentacoes(Servico servico){
 			
 			
 				boolean encontrouReceita = false;
@@ -197,10 +197,10 @@ public class Main{
 			
 		}
 		
-		private static void resumoFinanceiro(Servico servico){
+		private static void resumirFinancas(Servico servico){
 			
-				BigDecimal entradas = servico.calculoEntradas();
-				BigDecimal saidas = servico.calculoSaidas();
+				BigDecimal entradas = servico.calcularEntradas();
+				BigDecimal saidas = servico.calcularSaidas();
 				System.out.println();
 				System.out.printf("Entradas: %.2f%n", entradas);
 				System.out.printf("Saídas: %.2f%n", saidas);
