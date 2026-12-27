@@ -153,6 +153,15 @@ public class Main {
         BigDecimal saldo = servico.calcularSaldo();
         System.out.printf("SALDO: %.2f%n",saldo);
     }
+    
+    private static void listarEntradas(Servico servico){
+			BigDecimal entradas = servico.calcularEntradas();
+			System.out.printf("ENTRADAS: %.2f%n", entradas);
+	}
+	private static void listarSaidas(Servico servico){
+			BigDecimal saidas = servico.calcularSaidas();
+			System.out.printf("ENTRADAS: %.2f%n", saidas);
+	}
 
     private static void listarMovimentacoes(Servico servico) {
 
